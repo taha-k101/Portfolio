@@ -14,11 +14,11 @@ export const projects = [
   {
     name: "PhishNet",
     award: "MUFG hackathon · Runner-up",
-    stack: "Multimodal AI · Explainable AI",
+    stack: "XGBoost · PyTorch · MediaPipe",
     summary:
       "A fraud detection system that checks text, audio and video for signs of phishing.",
     detail:
-      "I integrated explanations for model decisions, reinforcement learning to tune detection thresholds and GAN-generated attack simulations to test robustness.",
+      "PhishNet checks suspicious messages, analyzes voice recordings with an XGBoost classifier and tracks facial landmarks across video frames. I integrated explanations so analysts can see what triggered a warning.",
     code: "taha-k101/MUFG-hackathon-PHISNET",
   },
   {
@@ -27,7 +27,7 @@ export const projects = [
     stack: "Flask · React · CodeT5",
     summary: "Engineering progress reports built from GitHub commit histories.",
     detail:
-      "I connected a Flask backend to the GitHub API, visualized repository activity in React and fine-tuned CodeT5 alongside a Gemini integration to turn commits into structured summaries.",
+      "I used Gemini to generate training examples pairing commit messages with plain-language summaries, then fine-tuned CodeT5 on those pairs. A Flask API pulls GitHub activity into a React dashboard where managers can review summaries alongside change statistics.",
     code: "rzx01/code-report",
   },
   {
@@ -35,9 +35,9 @@ export const projects = [
     award: "Recommendation system",
     stack: "Node.js · MongoDB · React",
     summary:
-      "Personalized career paths and skill recommendations based on a user’s profile.",
+      "Students can compare their skills with a target role and see what to learn next.",
     detail:
-      "I combined nearest-neighbor matching with content-based filtering and built the full-stack application with JWT authentication.",
+      "I combined nearest-neighbor matching with content-based filtering to recommend roles from assessment responses and interests. The dashboard compares each role’s requirements with the student’s current skills to build a learning roadmap.",
     code: "rzx01/career-compass",
   },
 ];
@@ -48,14 +48,16 @@ export const archive = [
   [
     "ResuMate",
     "priyalljain/ResuMate",
-    "AI · Recruitment",
-    "A candidate ranking pipeline for the Redrob AI Hackathon that filters résumés, scores matches and explains its rankings.",
+    "Python · SBERT · Gradio",
+    "Built for the Redrob AI Hackathon, ResuMate ranks 100,000+ candidate records offline. It reads one record at a time and keeps a shortlist in a bounded heap, so only the strongest matches go through the more expensive SBERT comparison. The dashboard explains each ranking.",
+    "https://huggingface.co/spaces/layirp/ResuMate",
   ],
   [
     "Image Rectification",
     "saket-sontakke/Image-Rectification-App",
     "Computer vision",
-    "A browser scanner that straightens angled photos of documents and whiteboards, with OCR and PDF export.",
+    "A browser scanner straightens angled photos of whiteboards and documents. A homography maps the four corners onto a rectangle, correcting perspective without a trained model. At our professor’s request, we shared the tool for use at our university.",
+    "https://cv-mini-project-image-rectification.vercel.app/",
   ],
   [
     "Severance",
@@ -64,16 +66,16 @@ export const archive = [
     "A desktop game built with libGDX. I implemented enemy health and combat logic.",
   ],
   [
-    "OSINT",
+    "OSINT · Browsing Behavior",
     "rzx01/osint",
-    "Web · Data",
-    "A web project with a browser extension and data processing pipeline. My contribution focused on collecting movie streaming data.",
+    "Python · Pandas · scikit-learn",
+    "Which browsing sessions follow similar patterns, and which stand out? The pipeline turns clicks, scroll depth and session length into features. K-means groups similar sessions, DBSCAN flags outliers and PCA makes the clusters easier to visualize.",
   ],
   [
     "Sign Language Detection",
     "taha-k101/Sign_Language_Detection",
-    "Python · Computer vision",
-    "Real-time sign recognition. Named Best Python Project in 2024 among 600+ students.",
+    "OpenCV · MediaPipe · TensorFlow",
+    "Recognizes signs from live webcam video and displays them as text. MediaPipe tracks hand, face and body landmarks, and an LSTM reads their movement across frames. Named Best Python Project in 2024 among 600+ students.",
   ],
   [
     "Adobe India Hackathon 2025",
@@ -99,4 +101,10 @@ export const archive = [
     "Astro · TypeScript",
     "This portfolio pairs a hand-coded pixel village with a quick view. Both use the same project data and support keyboard navigation.",
   ],
-].map(([name, code, stack, summary]) => ({ name, code, stack, summary }));
+].map(([name, code, stack, summary, demo]) => ({
+  name,
+  code,
+  stack,
+  summary,
+  demo,
+}));

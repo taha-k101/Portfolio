@@ -132,7 +132,8 @@ const stops = [
       title.append(...card.querySelector("summary")!.childNodes);
       const wrapper = document.createElement("div");
       wrapper.className = "entry";
-      wrapper.append(title, card.querySelector("p")!, card.querySelector("a")!);
+      card.querySelector("summary")!.remove();
+      wrapper.append(title, ...card.childNodes);
       card = wrapper;
     } else card.querySelector("details")!.open = true;
     const back = document.createElement("button");
