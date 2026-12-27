@@ -1,0 +1,155 @@
+"""Rebuild original pixel scenery from repository root with Pillow."""
+from PIL import Image,ImageDraw
+from random import seed,randint as R,choice as C
+from math import sin
+seed(17)
+im=Image.new('RGB',(480,280))
+d=ImageDraw.Draw(im)
+def box(x,y,w,h,c,b=None):d.rectangle((x,y,x+w-1,y+h-1),c,b)
+def oval(x,y,w,h,c):d.ellipse((x-w,y-h,x+w,y+h),c)
+def line(a,b,c,w=1):d.line([a,b],c,w)
+ink='#382d46';cream='#fff3ca'
+for y in range(120):box(0,y,480,1,(105+y,193+y//2,249-y//6))
+for x,y in [(12,32),(88,60),(390,49),(466,20),(186,75),(328,70)]:
+ for t,c in [(4,'#b6e2f5'),(0,'#fff9e5')]:
+  for j in range(-30,31,6):oval(x+j,y+t,12,int(4+12*(1-abs(j)/30)**2),c)
+ box(x-45,y+5,91,2,'#fffaec')
+for x,y in [(91,22),(100,19),(106,26),(366,32),(373,29)]:
+ d.line([(x-3,y),(x-1,y+1),(x,y+2),(x+2,y),(x+4,y-1)],'#426187')
+for x,y in [(0,44),(47,57),(138,70),(218,85),(320,68),(432,46),(478,63)]:
+ for j in range(72):
+  w=int(j*1.1+R(0,2))
+  box(x-w,y+j,w*2+1,1,'#87acc9')
+  box(x-w,y+j,w+int(sin(j/5)*j*.3)+1,1,'#a0c5db')
+  if j<13:box(x-w,y+j,w*2+1,1,'#eef6ec')
+  elif j<22:box(x-w,y+j,R(1,7),1,'#eef6ec')
+for n,c in enumerate(['#649fab','#488984','#36746b']):
+ for x in range(480):
+  y=int(95+9*n+sin(x*.04+n*3)*7+sin(x*.077)*4)
+  box(x,y-R(1,6),1,63,c)
+box(0,126,480,154,'#9bca60')
+for _ in range(2400):
+ x,y=R(0,480),R(128,280)
+ box(x,y,R(1,6),1,C(['#bcda66','#88bc57','#aeda5b']))
+ if R(1,5)==2:
+  box(x,y,1,2,'#579849');box(x,y-1,2,1,C(['white','#ffe569','#ff9170','#80b653']))
+def tree(x,y,s):
+ oval(x+2,y,s,4,'#649448')
+ box(x-3,y-18,6,19,ink);box(x-2,y-17,3,16,'#926044')
+ for j in range(3):
+  w=s-3*j;v=y-9-j*int(s*.62)
+  for i,c in enumerate(['#204d50','#246955','#469854','#81bc50','#b6db60']):
+   for u in range(-w+i,w-i+1):
+    h=int((w-abs(u))*1.45)+R(1,3)
+    if h>i*2:box(x+u,v-h,1,h-i*2,c)
+for y in (128,140,151):
+ for x in range(-5,510,17):tree(x,y+R(-4,4),R(9,17))
+for x in (23,101,187,288,380,462):tree(x,177,16)
+for x in (0,478,14,465):tree(x,206,22)
+def road(points):
+ for w,c in [(15,'#be9c56'),(13,'#ffe19b'),(10,'#f4c67e')]:
+  d.line(points,c,w,joint='curve')
+road([(0,211),(112,211),(155,203),(325,203),(370,211),(480,211)])
+stops=[(57,190),(141,169),(240,180),(339,169),(423,190)]
+for x,y in stops:
+ road([(x,y),(x,191),(x+(-10 if x<240 else 10 if x>240 else 0),211)])
+road([(240,201),(240,280)])
+for _ in range(480):
+ x,y=R(0,479),R(190,240)
+ if im.getpixel((x,y))==(244,198,126):box(x,y,R(1,3),1,'#dfb474')
+def window(x,y):
+ box(x-6,y-7,13,15,ink);box(x-5,y-6,11,12,'#8d5551')
+ box(x-4,y-5,9,10,'#ffcb66');box(x-4,y-5,9,4,'#fff5a8')
+ box(x,y-5,1,11,ink);box(x-5,y,11,1,ink);box(x-7,y+7,15,2,'#853d39')
+def home(x,y,palette,n):
+ a,b,c=palette
+ oval(x,y,36,5,'#628848')
+ box(x-27,y-31,55,33,'#d69261',ink)
+ box(x-25,y-28,50,25,cream)
+ for j in range(5):box(x-25,y-25+j*5,50,1,'#efc692')
+ for i in [-25,-10,9,24]:box(x+i,y-27,2,27,'#855045')
+ box(x+14,y-54,8,19,'#ad5a49',ink);box(x+12,y-55,12,4,'#c97b56',ink)
+ for i in range(26):
+  w=17+int(i*.65)
+  box(x-w,y-51+i,w*2+1,1,ink)
+  if 0<i<24:
+   box(x-w+2,y-51+i,w*2-3,1,[a,b,b,b,c,c][i%6])
+   for k in range(-w+3,w-2):
+    if (k+3*(i//6))%7==0:box(x+k,y-51+i,1,1,c)
+ for i in [-17,17]:window(x+i,y-14)
+ box(x-7,y-19,15,20,'#784552',ink);box(x-5,y-17,11,16,'#ad6445')
+ box(x-4,y-16,9,6,'#ffcf6d',ink);box(x+3,y-7,2,2,cream)
+ box(x-10,y,21,3,'#d59767',ink)
+ oval(x,y-35,10,10,ink);oval(x,y-35,8,8,cream)
+ if n==0:
+  box(x-2,y-41,5,11,'#e05130',ink);oval(x,y-31,3,3,'#e05130')
+ elif n==1:d.polygon([(x-6,y-39),(x+6,y-39),(x+5,y-33),(x,y-28),(x-5,y-33)],b,ink)
+ elif n==3:d.line([(x-2,y-39),(x-6,y-35),(x-2,y-31)],ink,2);d.line([(x+2,y-39),(x+6,y-35),(x+2,y-31)],ink,2)
+ else:d.polygon([(x+5,y-40),(x-1,y-33),(x-5,y-30),(x-2,y-37)],ink)
+ for i in [-27,27]:
+  oval(x+i,y-3,8,5,'#35704a');oval(x+i,y-6,7,4,'#6ba73c')
+  for j in range(7):box(x+i+R(-5,5),y-R(2,8),2,2,C([cream,'#ff9561']))
+for n,(x,y) in enumerate(stops):
+ if n!=2:home(x,y,[('#ffad59','#df5939','#943850'),('#76ddd0','#248e93','#314a75'),None,('#c7a2ff','#8963be','#513e85'),('#ffda72','#f69938','#b75335')][n],n)
+# Art deco movie house
+oval(240,180,43,6,'#63944a')
+for w,h in [(38,44),(31,51),(21,56)]:
+ box(240-w,181-h,w*2+1,h,'#b53949',ink)
+ for i in [1,-1]:box(239+i*(w-3),184-h,2,h-5,'#ffb755')
+box(218,154,45,27,ink)
+for x in range(221,260,10):
+ box(x,156,9,24,'#ce6748');box(x+1,157,7,15,'#5c435a');box(x+2,157,3,14,'#9c6872');box(x+6,171,1,4,cream)
+box(197,132,87,23,'#f66841',ink);box(201,136,79,15,cream,ink)
+for x in range(200,283,4):
+ for y in [134,152]:box(x,y,2,2,'#fff5a2')
+from PIL import ImageFont
+d.text((240,143),'CINEMA',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf',14),fill=ink,anchor='mm')
+for x in [209,270]:box(x-5,158,11,15,'#ffbe64',ink);box(x-3,160,7,9,'#417497')
+for x in [92,176,304,387]:
+ box(x,169,2,27,ink);box(x-3,167,8,10,'#ffe27b',ink);box(x-4,166,10,2,ink);box(x-2,164,6,2,ink)
+for x in range(480):
+ y=int(238+sin(x*.043)*5)
+ for offset,c in [(0,'#52773f'),(2,'#af784b'),(6,'#9ef0de'),(8,'#42bbd4'),(16,'#309ac4')]:box(x,y+offset,1,60,c)
+for _ in range(300):box(R(0,480),R(252,280),R(2,8),1,C(['#55cddd','#97e3ea','#2789bc']))
+for y in range(230,285,5):box(220,y,41,6,C(['#be7953','#e89963']),ink);box(221,y+1,39,1,'#ffd594')
+for x in (220,257):
+ box(x,225,4,55,'#915135',ink)
+ for y in range(225,281,16):box(x-1,y,6,8,'#ad6945',ink);box(x,y+1,4,2,cream)
+for x in [0,22,57,102,142,178,307,346,394,429,464,480]:tree(x,R(240,259),R(13,21))
+im.save('public/world.png')
+palette=dict(k='#211d32',h='#382736',l='#634147',s='#e89b62',f='#ffc082',a='#ac5b43',b='#2e4074',n='#1c274b',w='#fff5dd',p='#434159')
+head=[
+'......kkkkk.kkk......',
+'....kkhlllhkhllkk....',
+'...khhlhhhhhkhhhhkk..',
+'..khllhhhhhkhkhhlhhk.',
+'.khhhhhhkhkshkkhhhkk.',
+'.khhhkkhhkffshhkhhhk.',
+'khhhkhhksffffshhkhhhk',
+'kkhkkksffffffffskkhhk',
+'.khkkkkkkfffkkkkkkhk.',
+'.kkkwffsfkkkfwsffkkk.',
+'.kskffkkfkfkffkkfkak.',
+'.kskffkkfkfkffkkfksk.',
+'..kakfffkfffkfffkak..',
+'...kskkkfffsfkkksk...',
+'....ksfffkkkfffsk....',
+'.....kassffffsak.....',
+'......kkkasskkk......',
+'.....kkwwkkwwknk.....',
+'....kbbkwbbwkbbnk....',
+'....kbbbkbbkbbbnk....',
+'....kbnnbbbbbbnbk....',
+'....kbnnbbbbbbnbk....',
+'....kwwnbbbbbnwwk....',
+'....kfsnnnnnnnsfk....',
+'....kakkwwwwwkkak....',
+'.....kkpppkpppkk.....']
+for frame in range(3):
+ sprite=Image.new('RGBA',(21,32))
+ for y,row in enumerate(head+['......kpppkpppk......']*3+['.....kwwwkkwwwk......','.....kkkkkkkkkk......']):
+  for x,v in enumerate(row):
+   if v!='.':
+    step=(frame==1 and x<10 or frame==2 and x>=10) and y>=28
+    sprite.putpixel((x,y-int(step)),tuple(bytes.fromhex(palette[v][1:])))
+ sprite.save(f'public/taha{frame}.png')

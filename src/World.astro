@@ -1,0 +1,232 @@
+---
+import "@fontsource/pixelify-sans/latin-700.css";
+import { Map, List, Download, X, MousePointer2, Keyboard } from "@lucide/astro";
+import { projects } from "./projects";
+const stops = [
+  [57, 190, 0],
+  [141, 169, 1],
+  [240, 180, -1],
+  [339, 169, 2],
+  [423, 190, 3],
+] as const;
+---
+
+<header class="bar">
+  <a class="identity" href="#top">
+    <img src="/taha0.png" alt="" />
+    Taha Kapadia
+  </a>
+  <nav>
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="modes">
+    <button id="explore" aria-pressed="true">
+      <Map /> World
+    </button>
+    <button id="quick" aria-pressed="false">
+      <List /> Quick view
+    </button>
+  </div>
+  <a class="resume" href="/Taha-Kapadia.pdf" download>
+    <Download /> Résumé
+  </a>
+</header>
+<div id="world">
+  <div class="intro">
+    <div role="heading" aria-level="1">
+      Hello, World!
+    </div>
+    <strong>
+      I'm Taha, a software engineer building backend systems & AI tools.
+    </strong>
+  </div>
+  <div id="pan">
+    <div id="scene">
+      {stops.map(([x, y, i]) => (
+        <button
+          class="place"
+          style={`left:${x / 4.8}%;top:${y / 2.8}%`}
+          data-project={i}
+          data-x={x}
+          data-y={y}
+        >
+          <b>
+            {i === -1
+              ? "All projects"
+              : i === 2
+                ? "Code Reports"
+                : projects[i].name}
+          </b>
+        </button>
+      ))}
+      <div id="player">
+        <img src="/taha0.png" alt="Pixel Taha in a navy sweater and glasses" />
+      </div>
+    </div>
+  </div>
+  <div class="guide">
+    <strong>
+      <MousePointer2 /> Click a house to open a project
+    </strong>
+    <strong>
+      <Keyboard /> Move with WASD or arrows · Enter to visit
+    </strong>
+    <strong>Swipe to explore · Tap a house</strong>
+  </div>
+</div>
+<dialog aria-label="Project details">
+  <button id="close" aria-label="Close">
+    <X />
+  </button>
+  <div id="content"></div>
+</dialog>
+<script>
+  const byId = (id: string) => document.getElementById(id)!;
+  const player = byId("player"),
+    scene = byId("scene"),
+    pan = byId("pan");
+  const sprite = player.querySelector("img")!;
+  const modal = document.querySelector("dialog")!;
+  const places = [...document.querySelectorAll<HTMLButtonElement>(".place")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let x = 240,
+    y = 217,
+    animation = 0,
+    last = 0;
+  function draw(walking = false) {
+    player.style.left = x / 4.8 + "%";
+    player.style.top = y / 2.8 + "%";
+    sprite.src =
+      "/taha" +
+      (walking && !reduced.matches
+        ? 1 + (Math.floor(performance.now() / 110) % 2)
+        : 0) +
+      ".png";
+    if (scene.clientWidth > pan.clientWidth)
+      pan.scrollLeft = (x / 480) * scene.clientWidth - pan.clientWidth / 2;
+  }
+  draw();
+  window.addEventListener("resize", () => draw());
+  function visit(button: HTMLButtonElement) {
+    const i = Number(button.dataset.project);
+    const content = byId("content");
+    if (i < 0) {
+      content.innerHTML = "<h3>Now showing</h3>";
+      document.querySelectorAll("article h3").forEach((h, index) => {
+        const item = document.createElement("button");
+        item.textContent = "0" + (index + 1) + "   " + h.textContent + " ↗";
+        item.onclick = () =>
+          visit(places.find((p) => Number(p.dataset.project) === index)!);
+        content.append(item);
+      });
+    } else {
+      const card = document
+        .querySelectorAll("article")
+        [i].cloneNode(true) as HTMLElement;
+      card.querySelector("details")!.open = true;
+      content.replaceChildren(card);
+    }
+    modal.showModal();
+    modal.scrollTop = 0;
+  }
+  function walk(tx: number, ty: number, button?: HTMLButtonElement) {
+    cancelAnimationFrame(animation);
+    const path = [
+      [x, 207],
+      [tx, 207],
+      [tx, ty],
+    ];
+    last = performance.now();
+    function tick(now: number) {
+      const [a, b] = path[0],
+        dist = Math.hypot(a - x, b - y);
+      const ratio =
+        reduced.matches || !dist
+          ? 1
+          : Math.min(1, ((now - last) * 0.34) / dist);
+      last = now;
+      x += (a - x) * ratio;
+      y += (b - y) * ratio;
+      if (ratio === 1) path.shift();
+      draw(!!path.length);
+      if (path.length) animation = requestAnimationFrame(tick);
+      else if (button) visit(button);
+    }
+    animation = requestAnimationFrame(tick);
+  }
+  places.forEach(
+    (btn) =>
+      (btn.onclick = () =>
+        walk(Number(btn.dataset.x), Number(btn.dataset.y) + 4, btn)),
+  );
+  scene.onclick = (e) => {
+    if (e.target !== scene) return;
+    const tx = (e.offsetX / scene.clientWidth) * 480,
+      ty = (e.offsetY / scene.clientHeight) * 280;
+    if (ty >= 190)
+      walk(Math.max(9, Math.min(471, tx)), Math.max(202, Math.min(213, ty)));
+  };
+  byId("close").onclick = () => modal.close();
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.close();
+  };
+  const moves: Record<string, number[]> = {
+    w: [0, -1],
+    a: [-1, 0],
+    s: [0, 1],
+    d: [1, 0],
+    arrowleft: [-1, 0],
+    arrowright: [1, 0],
+    arrowup: [0, -1],
+    arrowdown: [0, 1],
+  };
+  let idle = 0;
+  window.addEventListener("keydown", (e) => {
+    if (
+      modal.open ||
+      byId("world").hidden ||
+      scrollY > scene.clientHeight * 0.6 ||
+      e.ctrlKey ||
+      e.metaKey ||
+      e.altKey
+    )
+      return;
+    if (e.key === "Enter" && e.target === document.body) {
+      const near = places.find((p) => Math.abs(Number(p.dataset.x) - x) < 32);
+      near?.click();
+    }
+    const move = moves[e.key.toLowerCase()];
+    if (!move) return;
+    if (document.activeElement instanceof HTMLElement)
+      document.activeElement.blur();
+    e.preventDefault();
+    cancelAnimationFrame(animation);
+    x = Math.max(8, Math.min(472, x + move[0] * 5));
+    const door = places.find((p) => Math.abs(Number(p.dataset.x) - x) < 10);
+    y = Math.max(
+      door ? Number(door.dataset.y) + 4 : 201,
+      Math.min(Math.abs(x - 240) < 16 ? 272 : 214, y + move[1] * 5),
+    );
+    draw(true);
+    clearTimeout(idle);
+    idle = window.setTimeout(() => draw(), 150);
+  });
+  for (const id of ["quick", "explore"])
+    byId(id).onclick = () => {
+      cancelAnimationFrame(animation);
+      byId("world").hidden = id === "quick";
+      document.body.classList.toggle("compact", id === "quick");
+      for (const mode of ["quick", "explore"])
+        byId(mode).setAttribute("aria-pressed", String(id === mode));
+      window.scrollTo({ top: 0, behavior: "instant" });
+      draw();
+    };
+  document
+    .querySelectorAll("header a")
+    .forEach((a) =>
+      a.addEventListener("click", () => cancelAnimationFrame(animation)),
+    );
+</script>

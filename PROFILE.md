@@ -1,0 +1,23 @@
+# Hi, I’m Taha Kapadia 👋
+
+I build backend systems and AI tools. At MUFG I fixed 40+ production issues and automated 100+ test scenarios. At Tech Mahindra I worked on matching sustainability data to reporting standards.
+
+[Portfolio source](https://github.com/taha-k101/Portfolio) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:tahakap53@gmail.com)
+<!-- Add the published Vercel URL and résumé link here. -->
+
+### What happens when GPUs get hot?
+
+With **[ThermalODE](https://github.com/saket-sontakke/ThermalODE-A-physics-informed-simulator-for-HPC-clusters-with-dual-GPU-NVIDIA-V100-nodes)**, I modeled GPU temperatures and built a dashboard to compare scheduling strategies. The model achieved **2.28°C test RMSE** across 443 million telemetry timesteps. The research appeared in *Future Generation Computer Systems*.
+
+[Explore the simulator](https://thermal-ode.vercel.app/) · [Read the paper](https://authors.elsevier.com/c/1oIPJ,3q5xvgrM)
+
+### More projects
+
+| Project | What I built |
+| --- | --- |
+| [PhishNet](https://github.com/taha-k101/MUFG-hackathon-PHISNET) | Phishing detection across text, audio and video. MUFG hackathon runner-up. |
+| [Automated Code Reports](https://github.com/rzx01/code-report) | A Flask and React tool that converts commit history into engineering reports. National runner-up at Aspire2k25. |
+| [Career Compass](https://github.com/rzx01/career-compass) | Personalized career recommendations using nearest neighbors and content-based filtering. |
+| [Sign Language Detection](https://github.com/taha-k101/Sign_Language_Detection) | Real-time sign recognition. Best Python Project among 600+ students. |
+
+Outside of code, I’ve led a university swim team in Dubai and won an AIU water polo championship.

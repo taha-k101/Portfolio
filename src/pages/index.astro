@@ -1,0 +1,254 @@
+---
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/space-grotesk";
+import "../style.css";
+import World from "../World.astro";
+import { projects } from "../projects";
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Download,
+  Mail,
+  ShieldCheck,
+  FileCode,
+  Compass,
+  Plus,
+} from "@lucide/astro";
+const github = "https://github.com/taha-k101";
+const email = "mailto:tahakap53@gmail.com";
+const linked = "https://www.linkedin.com/in/taha-kapadia-76592923b";
+const wave = (i: number) =>
+  Array.from({ length: 121 }, (_, j) => {
+    const x = j / 120;
+    const peak = (c: number, w: number) => Math.exp(-(((x - c) / w) ** 2));
+    return [
+      j * 5,
+      131 +
+        i * 3.5 -
+        (118 * peak(0.37 + i * 0.006, 0.12) +
+          70 * peak(0.69, 0.085) +
+          37 * peak(0.12, 0.07)) *
+          (0.69 + 0.31 * Math.cos(i * 0.18)) +
+        7 * Math.sin(x * 24 + i * 0.09),
+    ];
+  }).join(" ");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taha Kapadia — Software Engineer</title>
+    <meta
+      name="description"
+      content="Taha Kapadia builds backend systems, AI tools and physics-informed simulations. Explore ThermalODE, PhishNet and engineering work at MUFG and Tech Mahindra."
+    />
+    <link rel="icon" href="/taha0.png" />
+  </head>
+  <body id="top">
+    <World />
+    <main>
+      <section class="hero">
+        <div>
+          <small>
+            <i></i> Software engineer
+          </small>
+          <h1>
+            Taha Kapadia<span>.</span>
+          </h1>
+          <p>
+            I build backend systems and AI tools, from fraud detection to GPU
+            simulations. Previously at <strong>MUFG</strong> and{" "}
+            <strong>Tech Mahindra</strong>.
+          </p>
+          <div class="buttons">
+            <a class="btn orange" href="#work">
+              View projects <ArrowDown />
+            </a>
+            <a class="btn" href="/Taha-Kapadia.pdf" download>
+              Résumé <Download />
+            </a>
+          </div>
+          <div class="links">
+            <a href={github}>
+              GitHub <ArrowUpRight />
+            </a>
+            <a href={linked}>
+              LinkedIn <ArrowUpRight />
+            </a>
+            <a href={email}>
+              Email <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+        <img class="portrait" src="/taha0.png" alt="" />
+      </section>
+      <section id="work">
+        <div class="heading">
+          <h2>
+            Selected projects<span>.</span>
+          </h2>
+          <a href={github + "?tab=repositories"}>
+            All repositories <ArrowUpRight />
+          </a>
+        </div>
+        <div class="grid">
+          {projects.map(
+            ({ name, stack, award, summary, detail, code, demo, paper }, i) => {
+              const Icon = [Compass, ShieldCheck, FileCode, Compass][i];
+              return (
+                <article>
+                  <div class={"art a" + i}>
+                    <small>
+                      0{i + 1} / {award}
+                    </small>
+                    {i === 0 ? (
+                      <svg
+                        viewBox="0 0 600 240"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        {Array.from({ length: 35 }, (_, k) => (
+                          <polyline
+                            points={wave(k)}
+                            fill="#231d1c"
+                            stroke={`hsl(${35 - k} 100% ${69 - k * 0.65}%)`}
+                            stroke-width="1.6"
+                          />
+                        ))}
+                      </svg>
+                    ) : (
+                      <Icon stroke-width={1.4} />
+                    )}
+                  </div>
+                  <div class="info">
+                    <h3>{name}</h3>
+                    <small>{stack}</small>
+                    <p>{summary}</p>
+                    <details>
+                      <summary>
+                        Engineering details <Plus />
+                      </summary>
+                      <p>{detail}</p>
+                    </details>
+                    <div class="links">
+                      <a href={"https://github.com/" + code}>
+                        Source <ArrowUpRight />
+                      </a>
+                      {demo && (
+                        <a href={demo}>
+                          Live demo <ArrowUpRight />
+                        </a>
+                      )}
+                      {paper && (
+                        <a href={paper}>
+                          Paper <ArrowUpRight />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            },
+          )}
+        </div>
+        <h3 class="more">More on GitHub</h3>
+        {[
+          [
+            "Sign language detection",
+            "Sign_Language_Detection",
+            "Best Python project · 2024",
+          ],
+          [
+            "Car rental database",
+            "Car_Rental_Database_System",
+            "Database design",
+          ],
+        ].map(([name, path, label]) => (
+          <a class="row" href={github + "/" + path}>
+            {name}
+            <small>{label}</small>
+            <ArrowUpRight />
+          </a>
+        ))}
+      </section>
+      <section id="experience">
+        <h2>
+          Experience<span>.</span>
+        </h2>
+        <div class="job">
+          <small>Feb – Aug 2026</small>
+          <div>
+            <h3>MUFG Pension & Market Services</h3>
+            <strong>Software Engineer Apprentice · CM Tech</strong>
+            <p>
+              I resolved 40+ production issues on Investor Centre and built a
+              Java and Selenium automation agent covering 100+ release test
+              scenarios.
+            </p>
+          </div>
+        </div>
+        <div class="job">
+          <small>Aug – Dec 2025</small>
+          <div>
+            <h3>Tech Mahindra</h3>
+            <strong>GenAI Intern · Backend Developer</strong>
+            <p>
+              For i.Sustain 2.0, I built a pipeline that matches sustainability
+              data to ESG frameworks using embeddings and LLM re-ranking. I also
+              built PostgreSQL APIs and reporting dashboards.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <h2>
+          About me<span>.</span>
+        </h2>
+        <div class="grid">
+          <div>
+            <p>
+              I studied computer science and engineering at MIT WPU in Pune
+              (B.Tech, 2026 · 8.2/10). My work on ThermalODE was published in{" "}
+              <em>Future Generation Computer Systems</em>. I also filed a patent
+              for a dynamic deceptive response system in 2025.
+            </p>
+            <p>
+              Outside engineering, I led an inter-university swim team in Dubai
+              and took first place at the AIU Water Polo Championship.
+            </p>
+          </div>
+          <div>
+            <h3>My toolkit</h3>
+            <p>
+              <strong>Backend</strong> · Python, Java, SQL, Flask, FastAPI,
+              Node.js, PostgreSQL, MongoDB
+            </p>
+            <p>
+              <strong>Interfaces & delivery</strong> · React, TypeScript,
+              Docker, Azure DevOps, CI/CD
+            </p>
+            <p>
+              <strong>AI & simulation</strong> · PyTorch, TensorFlow,
+              scikit-learn, OpenCV, Numba
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <h2>
+          Get in touch<span>.</span>
+        </h2>
+        <a class="btn orange" href={email}>
+          <Mail /> tahakap53@gmail.com
+        </a>
+        <div class="links">
+          <a href={github}>GitHub ↗</a>
+          <a href={linked}>LinkedIn ↗</a>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
