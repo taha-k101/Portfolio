@@ -62,8 +62,8 @@ export const archive = [
   [
     "Severance",
     "rzx01/severance",
-    "Games · libGDX",
-    "A desktop game built with libGDX. I implemented enemy health and combat logic.",
+    "Java · libGDX · Tiled",
+    "In this top-down cyber dungeon, players talk to characters to unlock rooms and fight waves of orcs and skeletons. I built the combat and enemy health systems, keeping hits, health bars and animations in sync. Six enemy types share a BaseEnemy class but have different health and damage values.",
   ],
   [
     "OSINT · Browsing Behavior",
@@ -80,8 +80,8 @@ export const archive = [
   [
     "Adobe India Hackathon 2025",
     "taha-k101/Adobe-India-Hackathon25",
-    "PDF processing",
-    "Connecting the Dots challenged teams to extract document outlines and find relevant sections across a collection of PDFs.",
+    "Python · PDF processing",
+    "The Connecting the Dots challenge had two parts. The first was to extract a structured outline from a PDF. The second was to rank sections across documents for a reader’s specific task.",
   ],
   [
     "Car Rental Database",
@@ -90,10 +90,10 @@ export const archive = [
     "A web app for managing customers, reservations and payments using SQL triggers and stored procedures.",
   ],
   [
-    "Midas",
+    "Forage Midas",
     "taha-k101/forage-midas",
-    "Forage · Java",
-    "A backend engineering exercise from the JPMorgan Chase Advanced Software Engineering virtual program.",
+    "Java · Backend",
+    "A Java backend project for the JPMorgan Chase Forage hackathon. The Midas Core codebase models transactions and user balances, with tests for transaction processing and balance queries.",
   ],
   [
     "Hello, World!",
