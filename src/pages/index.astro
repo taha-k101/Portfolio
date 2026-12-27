@@ -2,6 +2,7 @@
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/space-grotesk";
 import "../style.css";
+import Catalog from "../Catalog.astro";
 import World from "../World.astro";
 import { projects } from "../projects";
 import {
@@ -153,25 +154,8 @@ const wave = (i: number) =>
             },
           )}
         </div>
-        <h3 class="more">More on GitHub</h3>
-        {[
-          [
-            "Sign language detection",
-            "Sign_Language_Detection",
-            "Best Python project · 2024",
-          ],
-          [
-            "Car rental database",
-            "Car_Rental_Database_System",
-            "Database design",
-          ],
-        ].map(([name, path, label]) => (
-          <a class="row" href={github + "/" + path}>
-            {name}
-            <small>{label}</small>
-            <ArrowUpRight />
-          </a>
-        ))}
+        <h3 class="more">More projects</h3>
+        <Catalog />
       </section>
       <section id="experience">
         <h2>

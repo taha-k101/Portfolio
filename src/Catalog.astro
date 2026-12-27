@@ -1,0 +1,32 @@
+---
+import { archive, projects } from "./projects";
+import { ArrowUpRight } from "@lucide/astro";
+const { cinema = false } = Astro.props;
+const items = cinema ? [...projects, ...archive] : archive;
+---
+
+<div class="catalog">
+  {items.map(({ name, code, stack, summary }, i) =>
+    cinema ? (
+      <button class="ticket" data-index={i}>
+        <em>{String(i + 1).padStart(2, "0")}</em>
+        <div>
+          {name}
+          <small>{stack}</small>
+        </div>
+        <strong>→</strong>
+      </button>
+    ) : (
+      <details class="entry">
+        <summary>
+          {name}
+          <small>{stack}</small>
+        </summary>
+        <p>{summary}</p>
+        <a href={"https://github.com/" + code}>
+          View source <ArrowUpRight />
+        </a>
+      </details>
+    ),
+  )}
+</div>

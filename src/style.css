@@ -564,19 +564,6 @@ dialog::backdrop {
   display: grid;
   place-items: center;
 }
-#content:has(> h3) {
-  padding: 32px;
-}
-#content button {
-  display: block;
-  text-align: left;
-  padding: 18px 0;
-  width: 100%;
-  border-top: 1px solid var(--line);
-}
-#content button:hover {
-  color: #b5380b;
-}
 dialog .art {
   height: 145px;
 }
@@ -666,5 +653,127 @@ dialog .art {
   .modes button,
   .resume {
     font-size: 11px;
+  }
+}
+.marquee {
+  padding: 30px 24px 22px;
+  background: #342945;
+  color: #ffda85;
+  text-align: center;
+  border-bottom: 5px dotted #f9b95d;
+}
+.marquee h3 {
+  font: 700 38px "Pixelify Sans";
+  margin: 0;
+  color: #fffae6;
+}
+.ticket {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 16px;
+  padding: 15px 22px;
+  border-bottom: 1px dashed #bdb6aa;
+  font-weight: 800;
+}
+.ticket em {
+  font: 700 22px "Pixelify Sans";
+  color: #964034;
+}
+.ticket strong {
+  margin-left: auto;
+}
+.ticket small,
+.entry small {
+  display: block;
+  font: 500 13px "Manrope Variable";
+  color: #635d6e;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-top: 3px;
+}
+.ticket:hover,
+.ticket:focus-visible,
+.back:hover {
+  background: #ffe5a0;
+}
+.back {
+  width: 100%;
+  text-align: left;
+  padding: 22px;
+  font-weight: 800;
+}
+dialog .entry {
+  padding: 24px;
+}
+.entry summary {
+  justify-content: start;
+  font-size: 18px;
+}
+.entry summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.entry[open] summary:after {
+  content: "−";
+}
+.entry summary small {
+  margin-left: 12px;
+}
+.entry a {
+  font-weight: 800;
+}
+@media (max-width: 600px) {
+  .entry summary small {
+    display: none;
+  }
+}
+.modes {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+}
+.modes button {
+  white-space: nowrap;
+}
+.modes button[aria-pressed="true"] {
+  background: none;
+}
+.modes:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px 56% 3px 3px;
+  background: var(--ink);
+  border-radius: 6px;
+}
+.modes:has(#quick[aria-pressed="true"]):before {
+  left: 45%;
+  right: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .modes:before {
+    transition:
+      left 0.2s,
+      right 0.2s 0.06s;
+  }
+  .modes:has(#quick[aria-pressed="true"]):before {
+    transition:
+      left 0.2s 0.06s,
+      right 0.2s;
+  }
+  .modes button {
+    transition: color 0.14s 0.06s;
+  }
+  .bar nav a {
+    background: linear-gradient(var(--accent), var(--accent)) left bottom/0 2px
+      no-repeat;
+    transition: background-size 0.2s;
+  }
+  .bar nav a:hover,
+  .bar nav a:focus-visible {
+    background-size: 100% 2px;
   }
 }

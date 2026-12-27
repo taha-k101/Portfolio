@@ -41,3 +41,62 @@ export const projects = [
     code: "rzx01/career-compass",
   },
 ];
+
+// Public work beyond the four houses. Keep descriptions project-level unless
+// the individual contribution is documented.
+export const archive = [
+  [
+    "ResuMate",
+    "priyalljain/ResuMate",
+    "AI · Recruitment",
+    "A candidate ranking pipeline for the Redrob AI Hackathon that filters résumés, scores matches and explains its rankings.",
+  ],
+  [
+    "Image Rectification",
+    "saket-sontakke/Image-Rectification-App",
+    "Computer vision",
+    "A browser scanner that straightens angled photos of documents and whiteboards, with OCR and PDF export.",
+  ],
+  [
+    "Severance",
+    "rzx01/severance",
+    "Games · libGDX",
+    "A desktop game built with libGDX. I implemented enemy health and combat logic.",
+  ],
+  [
+    "OSINT",
+    "rzx01/osint",
+    "Web · Data",
+    "A web project with a browser extension and data processing pipeline. My contribution focused on collecting movie streaming data.",
+  ],
+  [
+    "Sign Language Detection",
+    "taha-k101/Sign_Language_Detection",
+    "Python · Computer vision",
+    "Real-time sign recognition. Named Best Python Project in 2024 among 600+ students.",
+  ],
+  [
+    "Adobe India Hackathon 2025",
+    "taha-k101/Adobe-India-Hackathon25",
+    "PDF processing",
+    "Connecting the Dots challenged teams to extract document outlines and find relevant sections across a collection of PDFs.",
+  ],
+  [
+    "Car Rental Database",
+    "taha-k101/Car_Rental_Database_System",
+    "Node.js · MySQL",
+    "A web app for managing customers, reservations and payments using SQL triggers and stored procedures.",
+  ],
+  [
+    "Midas",
+    "taha-k101/forage-midas",
+    "Forage · Java",
+    "A backend engineering exercise from the JPMorgan Chase Advanced Software Engineering virtual program.",
+  ],
+  [
+    "Hello, World!",
+    "taha-k101/Portfolio",
+    "Astro · TypeScript",
+    "This portfolio pairs a hand-coded pixel village with a quick view. Both use the same project data and support keyboard navigation.",
+  ],
+].map(([name, code, stack, summary]) => ({ name, code, stack, summary }));

@@ -1,6 +1,7 @@
 ---
 import "@fontsource/pixelify-sans/latin-700.css";
 import { Map, List, Download, X, MousePointer2, Keyboard } from "@lucide/astro";
+import Catalog from "./Catalog.astro";
 import { projects } from "./projects";
 const stops = [
   [57, 190, 0],
@@ -77,6 +78,13 @@ const stops = [
     <strong>Swipe to explore · Tap a house</strong>
   </div>
 </div>
+<template id="lineup">
+  <div class="marquee">
+    <small>Taha’s Cinema</small>
+    <h3>Now showing</h3>
+  </div>
+  <Catalog cinema />
+</template>
 <dialog aria-label="Project details">
   <button id="close" aria-label="Close">
     <X />
@@ -110,27 +118,56 @@ const stops = [
   }
   draw();
   window.addEventListener("resize", () => draw());
+  const content = byId("content");
+  const lineup = byId("lineup") as HTMLTemplateElement;
+  function showProject(i: number) {
+    const featured = document.querySelectorAll("main article");
+    const source =
+      featured[i] ??
+      document.querySelectorAll("main .entry")[i - featured.length];
+    let card = source.cloneNode(true) as HTMLElement;
+    if (card instanceof HTMLDetailsElement) {
+      card.open = true;
+      const title = document.createElement("h3");
+      title.append(...card.querySelector("summary")!.childNodes);
+      const wrapper = document.createElement("div");
+      wrapper.className = "entry";
+      wrapper.append(title, card.querySelector("p")!, card.querySelector("a")!);
+      card = wrapper;
+    } else card.querySelector("details")!.open = true;
+    const back = document.createElement("button");
+    back.className = "back";
+    back.textContent = "← All projects";
+    back.onclick = () => showList(i);
+    content.replaceChildren(back, card);
+    modal.scrollTop = 0;
+    if (modal.open) back.focus();
+  }
+  function showList(selected?: number) {
+    content.replaceChildren(lineup.content.cloneNode(true));
+    const tickets = content.querySelectorAll<HTMLButtonElement>(".ticket");
+    tickets.forEach((btn, i) => (btn.onclick = () => showProject(i)));
+    if (selected !== undefined) tickets[selected].focus();
+  }
   function visit(button: HTMLButtonElement) {
     const i = Number(button.dataset.project);
-    const content = byId("content");
-    if (i < 0) {
-      content.innerHTML = "<h3>Now showing</h3>";
-      document.querySelectorAll("article h3").forEach((h, index) => {
-        const item = document.createElement("button");
-        item.textContent = "0" + (index + 1) + "   " + h.textContent + " ↗";
-        item.onclick = () =>
-          visit(places.find((p) => Number(p.dataset.project) === index)!);
-        content.append(item);
-      });
-    } else {
-      const card = document
-        .querySelectorAll("article")
-        [i].cloneNode(true) as HTMLElement;
-      card.querySelector("details")!.open = true;
-      content.replaceChildren(card);
-    }
+    if (i < 0) showList();
+    else showProject(i);
     modal.showModal();
     modal.scrollTop = 0;
+    if (!reduced.matches) {
+      const from = button.getBoundingClientRect(),
+        to = modal.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - to.left - to.width / 2;
+      const dy = from.top + from.height / 2 - to.top - to.height / 2;
+      modal.animate(
+        [
+          { transform: `translate(${dx}px,${dy}px) scale(.2)`, opacity: 0 },
+          { transform: "none", opacity: 1 },
+        ],
+        { duration: 240, easing: "cubic-bezier(.2,.8,.3,1)" },
+      );
+    }
   }
   function walk(tx: number, ty: number, button?: HTMLButtonElement) {
     cancelAnimationFrame(animation);

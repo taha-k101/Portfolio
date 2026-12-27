@@ -7,7 +7,7 @@
 
 I built this static Astro site around a question I want visitors to answer quickly. What have I built, and how did it work?
 
-The project cards start with the problem and open into implementation details. Click a house or move with WASD or the arrow keys and press Enter near a door. The cinema lists all four featured projects. Quick view skips the map. The ThermalODE cover is a generated illustration, not measured telemetry.
+The project cards start with the problem and open into implementation details. Click a house or move with WASD or the arrow keys and press Enter near a door. The cinema lists the four featured projects and the wider project archive. Quick view skips the map. The ThermalODE cover is a generated illustration, not measured telemetry.
 
 ## Local development
 
