@@ -18,6 +18,6 @@ With **[ThermalODE](https://github.com/saket-sontakke/ThermalODE-A-physics-infor
 | [PhishNet](https://github.com/taha-k101/MUFG-hackathon-PHISNET) | Phishing detection across text, audio and video. MUFG hackathon runner-up. |
 | [Automated Code Reports](https://github.com/rzx01/code-report) | A Flask and React tool that converts commit history into engineering reports. National runner-up at Aspire2k25. |
 | [Career Compass](https://github.com/rzx01/career-compass) | Personalized career recommendations using nearest neighbors and content-based filtering. |
-| [Sign Language Detection](https://github.com/taha-k101/Sign_Language_Detection) | Real-time sign recognition. Best Python Project among 600+ students. |
+| [Sign Language Detection](https://github.com/taha-k101/Sign_Language_Detection) | **1st Place – Best Python Project 2024** among 600+ students for real-time sign language detection. |
 
 Outside of code, I’ve led a university swim team in Dubai and won an AIU water polo championship.

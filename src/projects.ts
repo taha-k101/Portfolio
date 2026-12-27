@@ -72,10 +72,10 @@ export const archive = [
     "Which browsing sessions follow similar patterns, and which stand out? The pipeline turns clicks, scroll depth and session length into features. K-means groups similar sessions, DBSCAN flags outliers and PCA makes the clusters easier to visualize.",
   ],
   [
-    "Sign Language Detection",
+    "Real-Time Sign Language Detection",
     "taha-k101/Sign_Language_Detection",
     "OpenCV · MediaPipe · TensorFlow",
-    "Recognizes signs from live webcam video and displays them as text. MediaPipe tracks hand, face and body landmarks, and an LSTM reads their movement across frames. Named Best Python Project in 2024 among 600+ students.",
+    "1st Place – Best Python Project 2024 among 600+ students. The system converts signs from live webcam video into text in real time. MediaPipe tracks hand, face and body landmarks, and an LSTM reads their movement across frames.",
   ],
   [
     "Adobe India Hackathon 2025",
