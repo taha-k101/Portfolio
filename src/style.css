@@ -667,22 +667,79 @@ dialog .art {
   margin: 0;
   color: #fffae6;
 }
+
+dialog:has(.marquee) {
+  width: min(94%, 900px);
+  background: #201a31;
+  border-color: #ffc875;
+  max-height: 90svh;
+}
+.marquee {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px 45px;
+}
+.marquee h3 {
+  font-size: 32px;
+}
+.marquee + .catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(176px, 46%), 1fr));
+  gap: 16px;
+  padding: 20px;
+}
 .ticket {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
   text-align: left;
-  width: 100%;
-  gap: 16px;
-  padding: 15px 22px;
-  border-bottom: 1px dashed #bdb6aa;
+  background: #fff6dc;
+  color: #241e38;
   font-weight: 800;
+  box-shadow: 0 4px #0e0a19;
+  scroll-margin-top: 110px;
+}
+.ticket img {
+  image-rendering: pixelated;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+}
+.ticket div {
+  padding: 10px;
+  line-height: 1.25;
 }
 .ticket em {
-  font: 700 22px "Pixelify Sans";
-  color: #964034;
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #211832;
+  color: #ffdf85;
+  border: 1px solid;
+  border-radius: 4px;
+  font: 700 14px "Pixelify Sans";
+  padding: 1px 5px;
 }
-.ticket strong {
-  margin-left: auto;
+.ticket:is(:hover, :focus-visible) {
+  outline: 3px solid #ffc875;
+  outline-offset: 2px;
+}
+@media (max-width: 520px) {
+  .marquee + .catalog {
+    gap: 10px;
+    padding: 12px;
+  }
+  .ticket {
+    font-size: 14px;
+  }
+  .ticket div {
+    padding: 8px;
+  }
 }
 .ticket small,
 .entry small {
@@ -775,5 +832,148 @@ dialog .entry {
   .bar nav a:hover,
   .bar nav a:focus-visible {
     background-size: 100% 2px;
+  }
+}
+.weather {
+  display: flex;
+  position: absolute;
+  right: 2%;
+  top: 16px;
+  gap: 9px;
+  z-index: 2;
+}
+.weather button {
+  display: grid;
+  place-items: center;
+  border: 2px solid;
+  border-radius: 50%;
+  background: #fffae6;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 3px;
+}
+.weather button:hover {
+  background: #ffda85;
+}
+.weather svg {
+  width: 20px;
+}
+.weather [aria-pressed="false"] svg:last-child,
+.weather [aria-pressed="true"] svg:first-child {
+  display: none;
+}
+#world.night #scene {
+  background-image: url(/night.png);
+}
+.night .intro strong {
+  color: #fffce2;
+  text-shadow: 0 2px 3px #100730;
+}
+.ambience {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ambience div {
+  position: absolute;
+}
+.glint {
+  width: 1.3%;
+  height: 0.43%;
+  background: #f5ffff;
+  box-shadow: 4px 3px #c4f6ff;
+  animation: ripple 3.7s steps(9) infinite;
+}
+.smoke {
+  width: 1.4%;
+  aspect-ratio: 1;
+  background: #fffaef;
+  box-shadow: 4px -5px #fffaef;
+  animation: puff 4.4s steps(12) infinite;
+}
+.firefly {
+  display: none;
+  width: 4px;
+  height: 4px;
+  background: #fff79b;
+  box-shadow: 0 0 7px 3px #ffd241;
+  animation: drift 5s ease-in-out infinite alternate;
+}
+.night .firefly {
+  display: block;
+}
+.still .ambience div {
+  animation-play-state: paused;
+}
+@keyframes ripple {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  90% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+@keyframes puff {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-160%, -280%) scale(1.3);
+  }
+}
+@keyframes drift {
+  0% {
+    opacity: 0.1;
+  }
+  55% {
+    opacity: 1;
+    transform: translate(12px, -15px);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translate(-10px, -25px);
+  }
+}
+@media (max-width: 700px) {
+  .weather {
+    top: auto;
+    bottom: 62px;
+    right: 12px;
+  }
+  .weather button {
+    height: 38px;
+    width: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #still,
+  .smoke {
+    display: none;
+  }
+  .ambience div {
+    animation: none;
+  }
+  .glint {
+    opacity: 0.5;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket {
+    transition: transform 0.18s;
+  }
+  .ticket:hover {
+    transform: translateY(-3px);
   }
 }

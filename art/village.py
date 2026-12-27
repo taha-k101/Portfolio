@@ -153,3 +153,38 @@ for frame in range(3):
     step=(frame==1 and x<10 or frame==2 and x>=10) and y>=28
     sprite.putpixel((x,y-int(step)),tuple(bytes.fromhex(palette[v][1:])))
  sprite.save(f'public/taha{frame}.png')
+
+# Night palette for the same world coordinates, keeping the lit windows.
+from random import Random
+stars=Random(42)
+for y in range(280):
+ for x in range(480):
+  r,g,b=im.getpixel((x,y))
+  if y<110 and (r,g,b)==(105+y,193+y//2,249-y//6):
+   color=(27+y,25+y//2,77+y)
+  elif y<100 and r>235 and g>230:
+   color=(98,88,158)
+  elif 201<=x<=279 and 136<=y<=150:
+   color=(255,229,157) if r>200 else (45,28,51)
+  elif 130<y<190 and r>245 and g>180 and b<175 and (r,g,b)!=(255,225,155):
+   color=(255,204,116)
+  else:
+   color=(int(r*.44+20),int(g*.41+9),int(b*.55+49))
+  im.putpixel((x,y),color)
+for _ in range(125):
+ x,y=stars.randrange(480),stars.randrange(1,62)
+ box(x,y,1,1,cream)
+ if stars.random()<.1:
+  box(x-1,y,3,1,cream);box(x,y-2,1,5,cream)
+oval(395,22,11,11,cream)
+for y in range(9,30):
+ for x in range(390,412):
+  if (x-400)**2+(y-18)**2<107:
+   im.putpixel((x,y),(27+y,25+y//2,77+y))
+for x in [92,176,304,387]:
+ for dy in range(-15,16):
+  for dx in range(-15,16):
+   a=max(0,1-(dx*dx+dy*dy)**.5/16)**2*.9
+   pt=(x+dx,172+dy)
+   im.putpixel(pt,tuple(int(u*(1-a)+v*a) for u,v in zip(im.getpixel(pt),(255,185,75))))
+im.save('public/night.png')

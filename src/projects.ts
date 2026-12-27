@@ -1,6 +1,7 @@
 export const projects = [
   {
     name: "ThermalODE",
+    poster: "thermal",
     award: "Project winner · 2026",
     stack: "PyTorch · Numba · React",
     summary:
@@ -13,6 +14,7 @@ export const projects = [
   },
   {
     name: "PhishNet",
+    poster: "shield",
     award: "MUFG hackathon · Runner-up",
     stack: "XGBoost · PyTorch · MediaPipe",
     summary:
@@ -23,6 +25,7 @@ export const projects = [
   },
   {
     name: "Automated Code Reports",
+    poster: "code",
     award: "Aspire2k25 · National runner-up",
     stack: "Flask · React · CodeT5",
     summary: "Engineering progress reports built from GitHub commit histories.",
@@ -32,6 +35,7 @@ export const projects = [
   },
   {
     name: "Career Compass",
+    poster: "compass",
     award: "Recommendation system",
     stack: "Node.js · MongoDB · React",
     summary:
@@ -46,6 +50,7 @@ export const projects = [
 // the individual contribution is documented.
 export const archive = [
   [
+    "resume",
     "ResuMate",
     "priyalljain/ResuMate",
     "Python · SBERT · Gradio",
@@ -53,6 +58,7 @@ export const archive = [
     "https://huggingface.co/spaces/layirp/ResuMate",
   ],
   [
+    "scan",
     "Image Rectification",
     "saket-sontakke/Image-Rectification-App",
     "Computer vision",
@@ -60,48 +66,42 @@ export const archive = [
     "https://cv-mini-project-image-rectification.vercel.app/",
   ],
   [
+    "dungeon",
     "Severance",
     "rzx01/severance",
     "Java · libGDX · Tiled",
     "In this top-down cyber dungeon, players talk to characters to unlock rooms and fight waves of orcs and skeletons. I built the combat and enemy health systems, keeping hits, health bars and animations in sync. Six enemy types share a BaseEnemy class but have different health and damage values.",
   ],
   [
+    "eye",
     "OSINT · Browsing Behavior",
     "rzx01/osint",
     "Python · Pandas · scikit-learn",
     "Which browsing sessions follow similar patterns, and which stand out? The pipeline turns clicks, scroll depth and session length into features. K-means groups similar sessions, DBSCAN flags outliers and PCA makes the clusters easier to visualize.",
   ],
   [
+    "sign",
     "Real-Time Sign Language Detection",
     "taha-k101/Sign_Language_Detection",
     "OpenCV · MediaPipe · TensorFlow",
     "1st Place – Best Python Project 2024 among 600+ students. The system converts signs from live webcam video into text in real time. MediaPipe tracks hand, face and body landmarks, and an LSTM reads their movement across frames.",
   ],
   [
-    "Adobe India Hackathon 2025",
-    "taha-k101/Adobe-India-Hackathon25",
-    "Python · PDF processing",
-    "The Connecting the Dots challenge had two parts. The first was to extract a structured outline from a PDF. The second was to rank sections across documents for a reader’s specific task.",
-  ],
-  [
+    "car",
     "Car Rental Database",
     "taha-k101/Car_Rental_Database_System",
     "Node.js · MySQL",
     "A web app for managing customers, reservations and payments using SQL triggers and stored procedures.",
   ],
   [
-    "Forage Midas",
-    "taha-k101/forage-midas",
-    "Java · Backend",
-    "A Java backend project for the JPMorgan Chase Forage hackathon. The Midas Core codebase models transactions and user balances, with tests for transaction processing and balance queries.",
-  ],
-  [
+    "world",
     "Hello, World!",
     "taha-k101/Portfolio",
     "Astro · TypeScript",
     "This portfolio pairs a hand-coded pixel village with a quick view. Both use the same project data and support keyboard navigation.",
   ],
-].map(([name, code, stack, summary, demo]) => ({
+].map(([poster, name, code, stack, summary, demo]) => ({
+  poster,
   name,
   code,
   stack,

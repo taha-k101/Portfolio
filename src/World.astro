@@ -1,6 +1,17 @@
 ---
 import "@fontsource/pixelify-sans/latin-700.css";
-import { Map, List, Download, X, MousePointer2, Keyboard } from "@lucide/astro";
+import {
+  Moon,
+  Sun,
+  Pause,
+  Play,
+  Map,
+  List,
+  Download,
+  X,
+  MousePointer2,
+  Keyboard,
+} from "@lucide/astro";
 import Catalog from "./Catalog.astro";
 import { projects } from "./projects";
 const stops = [
@@ -44,8 +55,38 @@ const stops = [
       I'm Taha, a software engineer building backend systems & AI tools.
     </strong>
   </div>
+  <div class="weather">
+    <button id="night" aria-label="Night mode" aria-pressed="false">
+      <Moon />
+      <Sun />
+    </button>
+    <button id="still" aria-label="Pause scenery" aria-pressed="false">
+      <Pause />
+      <Play />
+    </button>
+  </div>
   <div id="pan">
     <div id="scene">
+      <div class="ambience" aria-hidden="true">
+        {Array.from({ length: 26 }, (_, i) => (
+          <div
+            class="glint"
+            style={`left:${((i * 17) % 43) + (i % 2 ? 54 : 1)}%;top:${93 + ((i * 3) % 6) + (i % 3)}%;animation-delay:-${i * 0.4}s`}
+          ></div>
+        ))}
+        {[74, 158, 356, 440].map((x) => (
+          <div
+            class="smoke"
+            style={`left:${x / 4.8}%;top:${x === 74 || x === 440 ? 47 : 39}%;animation-delay:-${x * 0.31}s`}
+          ></div>
+        ))}
+        {Array.from({ length: 18 }, (_, i) => (
+          <div
+            class="firefly"
+            style={`left:${((i * 37) % 96) + 2}%;top:${60 + ((i * 7) % 25)}%;animation-delay:-${i * 0.58}s`}
+          ></div>
+        ))}
+      </div>
       {stops.map(([x, y, i]) => (
         <button
           class="place"
@@ -100,6 +141,14 @@ const stops = [
   const modal = document.querySelector("dialog")!;
   const places = [...document.querySelectorAll<HTMLButtonElement>(".place")];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  for (const id of ["night", "still"]) {
+    const control = byId(id);
+    control.onclick = () =>
+      control.setAttribute(
+        "aria-pressed",
+        String(byId("world").classList.toggle(id)),
+      );
+  }
   let x = 240,
     y = 217,
     animation = 0,

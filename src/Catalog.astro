@@ -6,15 +6,15 @@ const items = cinema ? [...projects, ...archive] : archive;
 ---
 
 <div class="catalog">
-  {items.map(({ name, code, stack, summary, demo }, i) =>
+  {items.map(({ name, code, poster, stack, summary, demo }, i) =>
     cinema ? (
       <button class="ticket" data-index={i}>
+        <img width="96" height="72" src={`/posters/${poster}.png`} alt="" />
         <em>{String(i + 1).padStart(2, "0")}</em>
         <div>
           {name}
           <small>{stack}</small>
         </div>
-        <strong>→</strong>
       </button>
     ) : (
       <details class="entry">
