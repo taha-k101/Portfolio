@@ -1,9 +1,8 @@
 # Taha Kapadia · Software Engineer
 
-[Résumé](public/Taha-Kapadia.pdf) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:tahakap53@gmail.com) · [ThermalODE demo](https://thermal-ode.vercel.app/)
-<!-- Add the production portfolio link here after deployment. -->
+[Live portfolio](https://taha-kapadia.vercel.app/) · [Résumé](public/Taha-Kapadia.pdf) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:tahakap53@gmail.com) · [ThermalODE demo](https://thermal-ode.vercel.app/)
 
-![Portfolio showing the interactive pixel village](preview.png)
+[![Portfolio showing the interactive pixel village](preview.png)](https://taha-kapadia.vercel.app/)
 
 I built this static Astro site around a question I want visitors to answer quickly. What have I built, and how did it work?
 
@@ -27,4 +26,4 @@ Run `npm run build` to generate `dist/` and `npm run preview` to check the produ
 - Edit the ordered cards in [projects.ts](src/projects.ts) and the timeline in [index.astro](src/pages/index.astro).
 - Keep the downloadable PDF in public/ free of private contact details.
 - Import this repository into Vercel using the Astro preset and Node 24. Use the repository root, build with `npm run build` and serve `dist/`.
-- After deployment, add the production URL to both READMEs and the repository's About field. [PROFILE.md](PROFILE.md) is the draft for the separate GitHub profile README.
+- [PROFILE.md](PROFILE.md) is the draft for the separate GitHub profile README.
