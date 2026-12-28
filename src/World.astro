@@ -106,7 +106,7 @@ const stops = [
               : i === -2
                 ? "Trophy Museum"
                 : i === -3
-                  ? "Swimming Pool"
+                  ? "Sports"
                   : i === 0
                     ? "ThermalODE Lab"
                     : projects[i].name}
@@ -270,7 +270,6 @@ const stops = [
         true,
       ) as HTMLElement;
       panel.removeAttribute("id");
-      if (i === -3) panel.querySelector("h3")!.textContent = "Swimming Pool";
       panel.classList.add(i === -2 ? "museum-view" : "pool-view");
       if (i === -3) {
         const events = document.createElement("small");

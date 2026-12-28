@@ -1179,3 +1179,19 @@ button.identity:hover {
 .doc:hover {
   background: #ffedbb;
 }
+.sports-list {
+  padding-left: 1.3em;
+  line-height: 1.55;
+  font-weight: 500;
+}
+.sports-list li + li {
+  margin-top: 0.7em;
+}
+.sports-list li::marker {
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  dialog .exhibit::before {
+    margin-inline: -18px;
+  }
+}
