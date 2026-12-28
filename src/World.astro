@@ -31,6 +31,7 @@ const stops = [
   <nav>
     <a href="#work">Projects</a>
     <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -104,7 +105,7 @@ const stops = [
               : i === -2
                 ? "Trophy Museum"
                 : i === -3
-                  ? "Pool"
+                  ? "Swimming Pool"
                   : i === 0
                     ? "ThermalODE Lab"
                     : projects[i].name}
@@ -214,6 +215,7 @@ const stops = [
         true,
       ) as HTMLElement;
       panel.removeAttribute("id");
+      if (i === -3) panel.querySelector("h3")!.textContent = "Swimming Pool";
       panel.classList.add(i === -2 ? "museum-view" : "pool-view");
       if (i === -3) {
         const events = document.createElement("small");

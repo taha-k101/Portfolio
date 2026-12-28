@@ -93,13 +93,6 @@ export const archive = [
     "Node.js · MySQL",
     "A web app for managing customers, reservations and payments using SQL triggers and stored procedures.",
   ],
-  [
-    "world",
-    "Hello, World!",
-    "taha-k101/Portfolio",
-    "Astro · TypeScript",
-    "This portfolio pairs a hand-coded pixel village with a quick view. Both use the same project data and support keyboard navigation.",
-  ],
 ].map(([poster, name, code, stack, summary, demo]) => ({
   poster,
   name,

@@ -245,6 +245,7 @@ const linked = "https://www.linkedin.com/in/taha-kapadia-76592923b";
               "MIT World Peace University",
               "Pune",
               "2022 – 2026",
+              "8.2",
               "B.Tech in Computer Science and Engineering",
             ],
             [
@@ -252,9 +253,10 @@ const linked = "https://www.linkedin.com/in/taha-kapadia-76592923b";
               "Amity University",
               "Dubai",
               "2021 – 2022",
+              "8.7",
               "Bachelor of Business Administration (BBA)",
             ],
-          ].map(([logo, name, city, dates, degree]) => (
+          ].map(([logo, name, city, dates, cgpa, degree]) => (
             <div class="school">
               <img src={"/" + logo} alt="" />
               <div>
@@ -263,6 +265,7 @@ const linked = "https://www.linkedin.com/in/taha-kapadia-76592923b";
                 </small>
                 <h3>{name}</h3>
                 <p>{degree}</p>
+                <strong>CGPA {cgpa}/10</strong>
               </div>
             </div>
           ))}
@@ -320,23 +323,21 @@ const linked = "https://www.linkedin.com/in/taha-kapadia-76592923b";
         <h2>
           About me<span>.</span>
         </h2>
+        <p>
+          I like building tools around questions I can test. How hot will a GPU
+          get under load? Can a student turn a tilted photo of a lecture board
+          into readable notes? Those questions led me into simulation and
+          computer vision.
+        </p>
         <div class="grid">
-          <div>
+          <div class="exhibit" id="sports">
+            <h3>In and out of the pool</h3>
             <p>
-              I like building tools around questions I can test. How hot will a
-              GPU get under load? Can a student turn a tilted photo of a lecture
-              board into readable notes? Those questions led me into simulation
-              and computer vision.
+              I compete nationally in swimming and won bronze in national water
+              polo. I represented Maharashtra and my college in Punjab and
+              Kerala, and led Amity’s inter-university swim team in Dubai. My
+              volleyball team and I have also won multiple tournaments.
             </p>
-            <div class="exhibit" id="sports">
-              <h3>In and out of the pool</h3>
-              <p>
-                I compete nationally in swimming and won bronze in national
-                water polo. I represented Maharashtra and my college in Punjab
-                and Kerala, and led Amity’s inter-university swim team in Dubai.
-                My volleyball team and I have also won multiple tournaments.
-              </p>
-            </div>
           </div>
           <div>
             <h3>Community</h3>
@@ -347,20 +348,22 @@ const linked = "https://www.linkedin.com/in/taha-kapadia-76592923b";
               medical assistance and emergency response. I’ve also volunteered
               at and participated in multiple charity marathons.
             </p>
-            <h3>My toolkit</h3>
-            <p>
-              <strong>Backend</strong> · Python, Java, SQL, Flask, FastAPI,
-              Node.js, PostgreSQL, MongoDB
-            </p>
-            <p>
-              <strong>Interfaces & delivery</strong> · React, TypeScript,
-              Docker, Azure DevOps, CI/CD
-            </p>
-            <p>
-              <strong>AI & simulation</strong> · PyTorch, TensorFlow,
-              scikit-learn, OpenCV, Numba
-            </p>
           </div>
+        </div>
+        <div>
+          <h3>My toolkit</h3>
+          <p>
+            <strong>Backend</strong> · Python, Java, SQL, Flask, FastAPI,
+            Node.js, PostgreSQL, MongoDB
+          </p>
+          <p>
+            <strong>Interfaces & delivery</strong> · React, TypeScript, Docker,
+            Azure DevOps, CI/CD
+          </p>
+          <p>
+            <strong>AI & simulation</strong> · PyTorch, TensorFlow,
+            scikit-learn, OpenCV, Numba
+          </p>
         </div>
       </section>
       <section id="contact">

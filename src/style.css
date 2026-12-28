@@ -1005,8 +1005,9 @@ dialog article {
 .school p {
   margin: 0;
 }
-#museum h3 {
-  margin-top: 26px;
+:is(#museum, .museum-view) h3 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  margin-top: 28px;
 }
 #museum h2 {
   margin-bottom: 15px;
@@ -1014,7 +1015,7 @@ dialog article {
 #museum p {
   margin: 6px 0;
 }
-#museum a {
+:is(#museum, .museum-view) a {
   color: #9d360b;
 }
 dialog .exhibit {
@@ -1039,9 +1040,36 @@ dialog .exhibit h2 {
 #about h3:first-child {
   margin-top: 0;
 }
-#sports {
-  padding-top: 12px;
+#about .grid > div {
+  border-top: 1px solid var(--line);
+  padding: 22px 0 10px;
 }
+#about .grid {
+  margin: 28px 0 16px;
+}
+.school strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 6px;
+}
+@media (max-width: 1100px) {
+  .bar nav {
+    gap: 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 420px) {
+  .bar nav {
+    gap: 4px;
+    font-size: clamp(11px, 3.35vw, 13px);
+  }
+}
+@media (max-width: 1050px) {
+  .place b {
+    padding-inline: 7px;
+  }
+}
+
 #typing {
   color: var(--ink);
   border-right: 2px solid var(--accent);
