@@ -118,22 +118,35 @@ d.polygon([(311,136),(339,116),(367,136)],'#a3424f')
 for x in (332,346):oval(x,126,3,3,cream);oval(x,126,2,2,'#a3424f')
 box(334,122,11,7,'#ffce56');oval(339,128,4,3,'#ffce56')
 box(338,129,3,5,gold);box(334,134,11,2,cream)
-# Aquatics centre
-oval(423,189,37,5,'#598744')
-box(388,151,71,40,cream,ink)
-box(391,154,65,34,'#4dcddd',ink)
-for y in (161,169,177,185):
- box(392,y,63,2,'#2278af')
- for x in range(393,455,6):box(x,y,3,1,cream)
-for x in (397,449):
- box(x,137,2,18,ink)
- d.polygon([(x+1,136),(x+11,139),(x+1,143)],'#fa6254',ink)
-for x in range(402,448,6):box(x,158+(x%5)*5,4,1,'#affff5')
-box(406,132,35,21,'#d36346',ink)
-box(409,135,29,15,'#30578a',ink)
-for x in range(412,434,7):d.line([(x,142),(x+3,139),(x+6,142),(x+7,142)],cream,2)
-for x in (418,426):box(x,182,2,10,ink)
-for y in (184,188):box(420,y,6,1,ink)
+# Aquatics centre: a raised oval basin with diagonal lane ropes.
+oval(424,188,38,6,'#598744')
+for x in (395,449):
+ box(x,136,2,28,ink)
+ d.polygon([(x+1,135),(x+11,138),(x+1,142)],'#fa6254',ink)
+for y,c in [(172,ink),(171,'#996352'),(168,'#da9160'),(166,ink)]:
+ oval(423,y,38,19,c)
+oval(423,166,37,18,cream)
+oval(423,166,34,16,ink)
+oval(423,166,33,15,'#2278af')
+oval(423,168,32,13,'#30b3da')
+oval(423,170,30,11,'#50dce0')
+for x,y in [(395,166),(402,171),(412,160),(428,177),(443,165),(434,159),(409,175),(446,170)]:
+ box(x,y,5,1,'#baffff')
+ box(x+4,y-2,3,1,cream)
+for x,y in [(392,164),(398,174),(416,180)]:
+ for i in range(57):
+  u,v=x+i,y-i//3
+  if ((u-423)/33)**2+((v-166)/15)**2 < 1:
+   box(u,v,1,2,'#22649e')
+   box(u,v,1,1,cream if i%8<4 else '#fa5345')
+# Wave emblem and steel ladder
+box(408,132,31,19,'#d36346',ink)
+box(411,135,25,13,'#30578a',ink)
+for x in range(413,434,7):d.line([(x,142),(x+3,139),(x+6,142),(x+7,142)],cream,2)
+for x in (418,426):
+ box(x,180,3,11,ink)
+ box(x+1,181,1,9,cream)
+for y in (183,187):box(421,y,5,1,cream)
 # Art deco movie house
 oval(240,180,43,6,'#63944a')
 for w,h in [(38,44),(31,51),(21,56)]:
