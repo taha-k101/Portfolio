@@ -1195,3 +1195,7 @@ button.identity:hover {
     margin-inline: -18px;
   }
 }
+
+.sports-list strong {
+  display: block;
+}
