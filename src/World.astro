@@ -12,6 +12,7 @@ import {
   MousePointer2,
   Keyboard,
 } from "@lucide/astro";
+import Terminal from "./Terminal.astro";
 import Catalog from "./Catalog.astro";
 import { projects } from "./projects";
 const stops = [
@@ -24,10 +25,10 @@ const stops = [
 ---
 
 <header class="bar">
-  <a class="identity" href="#top">
+  <button class="identity" aria-haspopup="dialog" title="Open secret terminal">
     <img src="/taha0.png" alt="" />
     Taha Kapadia
-  </a>
+  </button>
   <nav>
     <a href="#work">Projects</a>
     <a href="#experience">Experience</a>
@@ -127,6 +128,7 @@ const stops = [
     <strong>Swipe to explore · Tap a location</strong>
   </div>
 </div>
+<Terminal />
 <template id="lineup">
   <div class="marquee">
     <small>Taha’s Cinema</small>
@@ -177,6 +179,59 @@ const stops = [
   window.addEventListener("resize", () => draw());
   const content = byId("content");
   const lineup = byId("lineup") as HTMLTemplateElement;
+  const identity = document.querySelector<HTMLButtonElement>(".identity")!;
+  identity.onclick = () => {
+    cancelAnimationFrame(animation);
+    content.replaceChildren(
+      (byId("secret") as HTMLTemplateElement).content.cloneNode(true),
+    );
+    modal.setAttribute("aria-label", "Taha’s secret terminal");
+    modal.showModal();
+    modal.scrollTop = 0;
+    const input = content.querySelector("input")!;
+    const output = content.querySelector("output")!;
+    const answers = new Map([
+      ["help", "Try hello, swim, films, or exit."],
+      [
+        "hello",
+        "Hello, curious human! You just passed the exploratory testing round.",
+      ],
+      [
+        "swim",
+        "Most of my best ideas come from the pool. Still waiting for a waterproof keyboard.",
+      ],
+      [
+        "films",
+        "One more movie? Sure. My sleep schedule has already left the chat.",
+      ],
+    ]);
+    function run(word: string) {
+      if (word === "exit") {
+        modal.close();
+        return;
+      }
+      output.textContent = answers.get(word) ?? "Unknown command. Try help.";
+      input.value = "";
+    }
+    content.querySelector("form")!.onsubmit = (e) => {
+      e.preventDefault();
+      run(input.value.trim().toLowerCase());
+    };
+    content
+      .querySelectorAll<HTMLButtonElement>(".commands button")
+      .forEach((btn) => (btn.onclick = () => run(btn.innerText)));
+    const copy = content.querySelector<HTMLButtonElement>(".copyline button")!;
+    copy.onclick = async () => {
+      const code = content.querySelector("code")!;
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        copy.textContent = "Copied!";
+      } catch {
+        window.getSelection()?.selectAllChildren(code);
+        output.textContent = "Command selected. Use your device’s copy action.";
+      }
+    };
+  };
   function showProject(i: number) {
     const featured = document.querySelectorAll("main article");
     const source =
