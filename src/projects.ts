@@ -34,15 +34,16 @@ export const projects = [
     code: "rzx01/code-report",
   },
   {
-    name: "Career Compass",
-    poster: "compass",
-    award: "Recommendation system",
-    stack: "Node.js · MongoDB · React",
+    name: "Image Rectification",
+    poster: "scan",
+    award: "Shared with MIT-WPU for university use",
+    stack: "TypeScript · Computer vision",
     summary:
-      "Students can compare their skills with a target role and see what to learn next.",
+      "A browser tool that straightens angled photos of lecture boards and documents.",
     detail:
-      "I combined nearest-neighbor matching with content-based filtering to recommend roles from assessment responses and interests. The dashboard compares each role’s requirements with the student’s current skills to build a learning roadmap.",
-    code: "rzx01/career-compass",
+      "We used projective geometry to map four corners onto a rectangle without training a model. At our professor’s request, we gave the tool to our university for classroom use.",
+    code: "saket-sontakke/Image-Rectification-App",
+    demo: "https://cv-mini-project-image-rectification.vercel.app/",
   },
 ];
 
@@ -58,12 +59,11 @@ export const archive = [
     "https://huggingface.co/spaces/layirp/ResuMate",
   ],
   [
-    "scan",
-    "Image Rectification",
-    "saket-sontakke/Image-Rectification-App",
-    "Computer vision",
-    "A browser scanner straightens angled photos of whiteboards and documents. A homography maps the four corners onto a rectangle, correcting perspective without a trained model. At our professor’s request, we shared the tool for use at our university.",
-    "https://cv-mini-project-image-rectification.vercel.app/",
+    "compass",
+    "Career Compass",
+    "rzx01/career-compass",
+    "React · Node.js · MongoDB",
+    "I combined nearest-neighbor matching with content-based filtering to recommend roles from students’ interests and assessment responses. The dashboard compares their skills with job requirements to build a learning roadmap.",
   ],
   [
     "dungeon",

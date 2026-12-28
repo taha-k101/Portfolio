@@ -188,51 +188,6 @@ article {
   overflow: hidden;
   background: #fffef9;
 }
-.art {
-  position: relative;
-  height: clamp(205px, 19vw, 260px);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-}
-.art small {
-  position: absolute;
-  top: 19px;
-  left: 21px;
-  z-index: 1;
-  font-size: 12px;
-}
-.a0 {
-  background: #231d1c;
-  color: #ffad80;
-}
-.a0 svg {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 86%;
-}
-.a1,
-.a2,
-.a3 {
-  background-color: #bcb0ff;
-  background-image: radial-gradient(#21165433 1px, transparent 1px);
-  background-size: 12px 12px;
-}
-.a2 {
-  background-color: #fcac70;
-}
-.a3 {
-  background-color: #a1dbcb;
-}
-.art:not(.a0) svg {
-  width: 48%;
-  height: 58%;
-  margin-top: 28px;
-  fill: #fffdf1;
-  filter: drop-shadow(6px 7px 0 #242127);
-  transform: rotate(10deg);
-}
 .info {
   padding: 28px;
 }
@@ -564,9 +519,6 @@ dialog::backdrop {
   display: grid;
   place-items: center;
 }
-dialog .art {
-  height: 145px;
-}
 @media (max-width: 1050px) {
   .bar {
     padding: 0 2%;
@@ -685,61 +637,13 @@ dialog:has(.marquee) {
 }
 .marquee + .catalog {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(176px, 46%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
   padding: 20px;
-}
-.ticket {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  padding: 0;
-  position: relative;
-  border-radius: 9px;
-  overflow: hidden;
-  text-align: left;
-  background: #fff6dc;
-  color: #241e38;
-  font-weight: 800;
-  box-shadow: 0 4px #0e0a19;
-  scroll-margin-top: 110px;
-}
-.ticket img {
-  image-rendering: pixelated;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4/3;
-}
-.ticket div {
-  padding: 10px;
-  line-height: 1.25;
-}
-.ticket em {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  background: #211832;
-  color: #ffdf85;
-  border: 1px solid;
-  border-radius: 4px;
-  font: 700 14px "Pixelify Sans";
-  padding: 1px 5px;
 }
 .ticket:is(:hover, :focus-visible) {
   outline: 3px solid #ffc875;
   outline-offset: 2px;
-}
-@media (max-width: 520px) {
-  .marquee + .catalog {
-    gap: 10px;
-    padding: 12px;
-  }
-  .ticket {
-    font-size: 14px;
-  }
-  .ticket div {
-    padding: 8px;
-  }
 }
 .ticket small,
 .entry small {
@@ -975,5 +879,235 @@ dialog .entry {
   }
   .ticket:hover {
     transform: translateY(-3px);
+  }
+}
+.cooler {
+  width: 3.1%;
+  aspect-ratio: 1;
+  position: absolute;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #d7f5ff 17%, transparent 19%),
+    repeating-conic-gradient(#c4efff 0deg 43deg, transparent 44deg 90deg);
+  animation: spin 2.2s steps(28) infinite;
+  translate: -46% -50%;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cooler {
+    animation: none;
+  }
+  #role-toggle {
+    display: none;
+  }
+}
+.ticket {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  position: relative;
+  color: #fffae6;
+  padding: 12px;
+  border-radius: 10px;
+  background: #302843;
+  font-weight: 750;
+}
+.ticket img,
+.project-name img {
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  flex: none;
+}
+.ticket em {
+  display: none;
+}
+.ticket small {
+  color: #d8cdeb;
+}
+.ticket:is(:hover, :focus-visible),
+.ticket:is(:hover, :focus-visible) small {
+  color: #262138;
+}
+@media (max-width: 700px) {
+  .marquee + .catalog {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 9px;
+  }
+}
+main {
+  max-width: 1060px;
+}
+#work .grid {
+  align-items: start;
+  gap: 18px;
+}
+.info {
+  padding: 22px;
+}
+.project-name,
+.award,
+.school {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.project-name h3,
+.school h3 {
+  font-size: clamp(21px, 2vw, 26px);
+  margin: 0 0 4px;
+}
+.info small,
+.school small {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+.info p,
+.school p {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.award {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 750;
+  margin: 0 0 16px;
+  color: #764214;
+}
+.award svg {
+  width: 18px;
+  flex: none;
+}
+.info .links {
+  margin-top: 16px;
+}
+dialog article {
+  padding-top: 4px;
+}
+.school {
+  padding: 22px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.school img {
+  width: 70px;
+  height: 78px;
+  object-fit: contain;
+}
+.school p {
+  margin: 0;
+}
+#museum h3 {
+  margin-top: 26px;
+}
+#museum h2 {
+  margin-bottom: 15px;
+}
+#museum p {
+  margin: 6px 0;
+}
+#museum a {
+  color: #9d360b;
+}
+dialog .exhibit {
+  padding: 36px 28px;
+}
+dialog .exhibit h2 {
+  font-size: 34px;
+}
+dialog .exhibit h3,
+dialog .exhibit h2 {
+  padding-right: 22px;
+}
+#museum summary {
+  gap: 12px;
+}
+#museum summary svg {
+  flex: none;
+}
+#about h3 {
+  margin-top: 24px;
+}
+#about h3:first-child {
+  margin-top: 0;
+}
+#sports {
+  padding-top: 12px;
+}
+#typing {
+  color: var(--ink);
+  border-right: 2px solid var(--accent);
+  padding-right: 4px;
+}
+.sr {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+#role-toggle svg {
+  width: 16px;
+}
+#role-toggle[aria-pressed="false"] svg:last-child,
+#role-toggle[aria-pressed="true"] svg:first-child {
+  display: none;
+}
+@media (max-width: 600px) {
+  .hero small {
+    font-size: clamp(11px, 3.2vw, 14px);
+    gap: 6px;
+    letter-spacing: 0;
+  }
+  .school,
+  .info {
+    padding: 16px;
+  }
+  .school img {
+    width: 52px;
+  }
+  .project-name img {
+    width: 48px;
+    height: 36px;
+  }
+  dialog .exhibit {
+    padding: 36px 18px;
+  }
+  dialog .links {
+    gap: 12px;
+  }
+}
+#typing {
+  min-height: 1.4em;
+}
+dialog .exhibit {
+  padding-top: 0;
+}
+dialog .exhibit::before {
+  content: "";
+  display: block;
+  height: 142px;
+  margin: 0 -28px 24px;
+  background: url(/world.png) calc(50% - 198px) 50% / max(100%, 960px) 560px;
+  image-rendering: pixelated;
+  border-bottom: 3px solid var(--ink);
+}
+dialog .pool-view::before {
+  background-position: 100% 60%;
+}
+#world.night ~ dialog .exhibit::before {
+  background-image: url(/night.png);
+}
+@media (min-width: 801px) {
+  #work .info > p {
+    min-height: 3.1em;
   }
 }

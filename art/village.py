@@ -61,7 +61,7 @@ def window(x,y):
  box(x-6,y-7,13,15,ink);box(x-5,y-6,11,12,'#8d5551')
  box(x-4,y-5,9,10,'#ffcb66');box(x-4,y-5,9,4,'#fff5a8')
  box(x,y-5,1,11,ink);box(x-5,y,11,1,ink);box(x-7,y+7,15,2,'#853d39')
-def home(x,y,palette,n):
+def home(x,y,palette):
  a,b,c=palette
  oval(x,y,36,5,'#628848')
  box(x-27,y-31,55,33,'#d69261',ink)
@@ -81,16 +81,59 @@ def home(x,y,palette,n):
  box(x-4,y-16,9,6,'#ffcf6d',ink);box(x+3,y-7,2,2,cream)
  box(x-10,y,21,3,'#d59767',ink)
  oval(x,y-35,10,10,ink);oval(x,y-35,8,8,cream)
- if n==0:
-  box(x-2,y-41,5,11,'#e05130',ink);oval(x,y-31,3,3,'#e05130')
- elif n==1:d.polygon([(x-6,y-39),(x+6,y-39),(x+5,y-33),(x,y-28),(x-5,y-33)],b,ink)
- elif n==3:d.line([(x-2,y-39),(x-6,y-35),(x-2,y-31)],ink,2);d.line([(x+2,y-39),(x+6,y-35),(x+2,y-31)],ink,2)
- else:d.polygon([(x+5,y-40),(x-1,y-33),(x-5,y-30),(x-2,y-37)],ink)
+ d.polygon([(x-6,y-39),(x+6,y-39),(x+5,y-33),(x,y-28),(x-5,y-33)],b,ink)
  for i in [-27,27]:
   oval(x+i,y-3,8,5,'#35704a');oval(x+i,y-6,7,4,'#6ba73c')
   for j in range(7):box(x+i+R(-5,5),y-R(2,8),2,2,C([cream,'#ff9561']))
-for n,(x,y) in enumerate(stops):
- if n!=2:home(x,y,[('#ffad59','#df5939','#943850'),('#76ddd0','#248e93','#314a75'),None,('#c7a2ff','#8963be','#513e85'),('#ffda72','#f69938','#b75335')][n],n)
+home(141,169,('#76ddd0','#248e93','#314a75'))
+# Thermal laboratory
+oval(57,190,35,5,'#628848')
+for x in (33,73):
+ box(x,134,9,17,'#bcc9db',ink)
+ for y in (136,141):box(x+1,y,7,2,'#eb5442')
+box(26,146,63,45,'#bfcbe1',ink)
+box(23,143,69,6,'#f16345',ink)
+box(28,150,59,20,'#edf4fa',ink)
+for x in (39,75):
+ oval(x,160,9,9,ink);oval(x,160,8,8,'#427594')
+for y in range(153,168,4):box(51,y,13,2,ink);box(52,y,3,1,'#7effdd')
+box(49,172,17,19,ink)
+for x in (51,58):box(x,174,6,15,'#397294');box(x,174,6,4,'#7de3e8')
+for x in (31,70):
+ box(x,173,14,11,'#20577a',ink)
+ for j in range(3):box(x+2+j*4,175,2,7,'#6ddfe1')
+box(47,190,21,3,cream,ink)
+# Museum portico
+gold='#e5993f'
+oval(339,169,36,5,'#618348')
+box(311,136,57,32,'#814456',ink)
+box(330,145,19,22,gold,ink)
+box(333,147,13,19,ink)
+for x in (312,323,349,360):
+ box(x,138,7,28,cream,ink);box(x+4,139,2,26,'#ddab70')
+ for y in (138,162):box(x-1,y,9,4,gold,ink)
+for j in range(3):box(310-j*2,165+2*j,59+j*4,3,cream,ink)
+d.polygon([(303,138),(339,112),(375,138)],cream,ink)
+d.polygon([(311,136),(339,116),(367,136)],'#a3424f')
+for x in (332,346):oval(x,126,3,3,cream);oval(x,126,2,2,'#a3424f')
+box(334,122,11,7,'#ffce56');oval(339,128,4,3,'#ffce56')
+box(338,129,3,5,gold);box(334,134,11,2,cream)
+# Aquatics centre
+oval(423,189,37,5,'#598744')
+box(388,151,71,40,cream,ink)
+box(391,154,65,34,'#4dcddd',ink)
+for y in (161,169,177,185):
+ box(392,y,63,2,'#2278af')
+ for x in range(393,455,6):box(x,y,3,1,cream)
+for x in (397,449):
+ box(x,137,2,18,ink)
+ d.polygon([(x+1,136),(x+11,139),(x+1,143)],'#fa6254',ink)
+for x in range(402,448,6):box(x,158+(x%5)*5,4,1,'#affff5')
+box(406,132,35,21,'#d36346',ink)
+box(409,135,29,15,'#30578a',ink)
+for x in range(412,434,7):d.line([(x,142),(x+3,139),(x+6,142),(x+7,142)],cream,2)
+for x in (418,426):box(x,182,2,10,ink)
+for y in (184,188):box(420,y,6,1,ink)
 # Art deco movie house
 oval(240,180,43,6,'#63944a')
 for w,h in [(38,44),(31,51),(21,56)]:

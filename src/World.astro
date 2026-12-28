@@ -18,8 +18,8 @@ const stops = [
   [57, 190, 0],
   [141, 169, 1],
   [240, 180, -1],
-  [339, 169, 2],
-  [423, 190, 3],
+  [339, 169, -2],
+  [423, 190, -3],
 ] as const;
 ---
 
@@ -68,16 +68,19 @@ const stops = [
   <div id="pan">
     <div id="scene">
       <div class="ambience" aria-hidden="true">
+        {[39, 75].map((x) => (
+          <div class="cooler" style={`left:${x / 4.8}%;top:57.32%`}></div>
+        ))}
         {Array.from({ length: 26 }, (_, i) => (
           <div
             class="glint"
             style={`left:${((i * 17) % 43) + (i % 2 ? 54 : 1)}%;top:${93 + ((i * 3) % 6) + (i % 3)}%;animation-delay:-${i * 0.4}s`}
           ></div>
         ))}
-        {[74, 158, 356, 440].map((x) => (
+        {[158].map((x) => (
           <div
             class="smoke"
-            style={`left:${x / 4.8}%;top:${x === 74 || x === 440 ? 47 : 39}%;animation-delay:-${x * 0.31}s`}
+            style={`left:${x / 4.8}%;top:${39}%;animation-delay:-${x * 0.31}s`}
           ></div>
         ))}
         {Array.from({ length: 18 }, (_, i) => (
@@ -98,9 +101,13 @@ const stops = [
           <b>
             {i === -1
               ? "All projects"
-              : i === 2
-                ? "Code Reports"
-                : projects[i].name}
+              : i === -2
+                ? "Trophy Museum"
+                : i === -3
+                  ? "Pool"
+                  : i === 0
+                    ? "ThermalODE Lab"
+                    : projects[i].name}
           </b>
         </button>
       ))}
@@ -111,12 +118,12 @@ const stops = [
   </div>
   <div class="guide">
     <strong>
-      <MousePointer2 /> Click a house to open a project
+      <MousePointer2 /> Click a location to explore
     </strong>
     <strong>
       <Keyboard /> Move with WASD or arrows · Enter to visit
     </strong>
-    <strong>Swipe to explore · Tap a house</strong>
+    <strong>Swipe to explore · Tap a location</strong>
   </div>
 </div>
 <template id="lineup">
@@ -201,7 +208,20 @@ const stops = [
   }
   function visit(button: HTMLButtonElement) {
     const i = Number(button.dataset.project);
-    if (i < 0) showList();
+    modal.setAttribute("aria-label", button.innerText);
+    if (i === -2 || i === -3) {
+      const panel = byId(i === -2 ? "museum" : "sports").cloneNode(
+        true,
+      ) as HTMLElement;
+      panel.removeAttribute("id");
+      panel.classList.add(i === -2 ? "museum-view" : "pool-view");
+      if (i === -3) {
+        const events = document.createElement("small");
+        events.textContent = "Water polo · Punjab 2024 · Kerala 2025";
+        panel.append(events);
+      }
+      content.replaceChildren(panel);
+    } else if (i === -1) showList();
     else showProject(i);
     modal.showModal();
     modal.scrollTop = 0;
