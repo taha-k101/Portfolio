@@ -51,6 +51,14 @@ export const projects = [
 // the individual contribution is documented.
 export const archive = [
   [
+    "apipatch",
+    "ApiPatch",
+    "taha-k101/ApiPatch",
+    "Python · LibCST · LLMs · Docker",
+    "ApiPatch helps keep software integrations working when vendors change their APIs. It detects breaking changes, proposes code fixes using predefined rules and LLMs, and verifies them in isolated Docker environments.\n\nDetected all 11 documented breaking changes during a Stripe SDK upgrade and reduced incorrect repairs by 33% across 21 development trials.",
+    "https://apipatch-tau.vercel.app/",
+  ],
+  [
     "resume",
     "ResuMate",
     "priyalljain/ResuMate",

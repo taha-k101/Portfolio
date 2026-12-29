@@ -29,7 +29,25 @@ def paint(name, top, bottom, accent):
         rect(x,y,4,72-y,ink)
         for j in range(y+3,70,4):
             if rng.randrange(3)==0: rect(x+1,j,1,2,accent)
-    if name=='thermal':
+    if name=='apipatch':
+        # A patch between code brackets
+        for sign in (-1,1):
+            points=[(48+sign*x,y) for x,y in [(25,24),(35,34),(25,44)]]
+            d.line(points,ink,9)
+            d.line(points,light,4)
+        for y in range(9,60):
+            for x in range(23,74):
+                u,v=x-y-14,x+y-82
+                r=max(abs(u)-18,0)**2+v*v
+                if r>225: continue
+                c=ink if r>144 else '#dc543e' if v>8 else '#ff9251'
+                if r<144 and v<-8: c=light
+                if abs(u)<=10 and abs(v)<=10: c=ink
+                if abs(u)<=8 and abs(v)<=8: c='#fff3cf'
+                if abs(u)<=6 and abs(v)<=6 and min(abs(u),abs(v))<=2: c='#ef4846'
+                if abs(u) in (16,17,22,23) and abs(v) in (3,4): c='#913747'
+                d.point((x,y),c)
+    elif name=='thermal':
         for i in range(11):
             d.line([(x,round(52+i*2-30*sin(x/14+i*.1)**4*(.65+.35*cos(x/8)))) for x in range(96)],ink,4)
             d.line([(x,round(52+i*2-30*sin(x/14+i*.1)**4*(.65+.35*cos(x/8)))) for x in range(96)],light if i<3 else accent)
@@ -84,6 +102,7 @@ def paint(name, top, bottom, accent):
     img.save(out/(name+'.png'))
 
 for spec in [
+    ('apipatch','16234b','138c98','#52efce'),
     ('thermal','491e49','ff5738','#ffbe47'),('shield','152b48','0ecab2','#57ffdd'),
     ('code','321752','e06ccb','#ff94ee'),('compass','99393e','ffb55a','#ffdd78'),
     ('resume','131953','5277da','#96e4ff'),('scan','173e55','32bc9e','#abff8b'),

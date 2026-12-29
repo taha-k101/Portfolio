@@ -22,7 +22,7 @@ const items = cinema ? [...projects, ...archive] : archive;
           {name}
           <small>{stack}</small>
         </summary>
-        <p>{summary}</p>
+        {summary.split("\n\n").map((paragraph) => <p>{paragraph}</p>)}
         <div class="links">
           <a href={"https://github.com/" + code}>
             View source <ArrowUpRight />
