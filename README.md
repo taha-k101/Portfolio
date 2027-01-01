@@ -1,6 +1,6 @@
 # Taha Kapadia · Software Engineer
 
-[Live portfolio](https://taha-kapadia.vercel.app/) · [Résumé](public/Taha-Kapadia.pdf) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:tahakap53@gmail.com) · [ThermalODE demo](https://thermal-ode.vercel.app/)
+[Live portfolio](https://taha-kapadia.vercel.app/) · [Résumé](public/Taha-Kapadia.pdf) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:taha.kapadia101@gmail.com) · [ThermalODE demo](https://thermal-ode.vercel.app/)
 
 [![Portfolio showing the interactive pixel village](preview.png)](https://taha-kapadia.vercel.app/)
 

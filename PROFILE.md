@@ -2,7 +2,7 @@
 
 I build backend systems and AI tools. At MUFG I fixed 40+ production issues and automated 100+ test scenarios. At Tech Mahindra I worked on matching sustainability data to reporting standards.
 
-[Live portfolio](https://taha-kapadia.vercel.app/) · [Résumé](https://taha-kapadia.vercel.app/Taha-Kapadia.pdf) · [Portfolio source](https://github.com/taha-k101/Portfolio) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:tahakap53@gmail.com)
+[Live portfolio](https://taha-kapadia.vercel.app/) · [Résumé](https://taha-kapadia.vercel.app/Taha-Kapadia.pdf) · [Portfolio source](https://github.com/taha-k101/Portfolio) · [LinkedIn](https://www.linkedin.com/in/taha-kapadia-76592923b) · [Email](mailto:taha.kapadia101@gmail.com)
 
 ### What happens when GPUs get hot?
 
